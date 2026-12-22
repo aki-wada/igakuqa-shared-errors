@@ -1,0 +1,7 @@
+# Examination text and model responses must not be committed
+IgakuQA/
+prepared/
+responses/
+__pycache__/
+.venv/
+.DS_Store

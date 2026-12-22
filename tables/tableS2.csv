@@ -1,0 +1,20 @@
+Configuration,Format,"Size, GB",Output limit,Usable,Truncated,Empty,Unparseable,"Linked questions correct, n/30"
+Qwen3.5-397B-A17B,8-bit MLX,421.1,"8,192",397,3,0,0,28
+Qwen3.5-397B-A17B,4-bit MLX,223.9,"8,192",391,9,0,0,27
+gpt-oss-120B,MXFP4 GGUF,63.4,"8,192",400,0,0,0,29
+gpt-oss-120B,8-bit MLX,124.2,"8,192",399,0,0,1,27
+Qwen3.5-27B,8-bit MLX,29.5,"8,192",387,13,0,0,25
+Qwen3.5-122B-A10B,4-bit MLX,69.6,"8,192",382,18,0,0,28
+Qwen3-235B-A22B-2507,8-bit MLX,249.8,"2,048",399,0,0,1,27
+Qwen3-235B-A22B,4-bit MLX,132.3,"8,192",392,2,4,2,28
+GPT-OSS-Safeguard-120B,MXFP4 MLX,62.2,"8,192",399,1,0,0,27
+Qwen3-Next-80B,8-bit MLX,84.7,"2,048",399,0,0,1,28
+Qwen3-32B,8-bit MLX,34.8,"8,192",399,1,0,0,25
+MiniMax-M2.5,4-bit MLX,128.7,"8,192",397,2,0,1,24
+Qwen3-VL-32B,8-bit MLX,36.0,"2,048",400,0,0,0,26
+Nemotron-3-Nano,8-bit MLX,33.6,"8,192",396,4,0,0,28
+Qwen3-Swallow-30B-A3B-SFT,8-bit MLX,32.5,"8,192",396,0,3,1,26
+Qwen3-32B,4-bit MLX,18.4,"8,192",386,14,0,0,24
+Qwen3-30B-A3B-2507,8-bit MLX,32.5,"2,048",398,2,0,0,29
+Llama-3.3-Swallow-70B,Q4_K_S GGUF,40.3,"2,048",400,0,0,0,22
+All,,,,"7,117",69,7,7,478

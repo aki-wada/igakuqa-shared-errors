@@ -1,0 +1,37 @@
+{
+ "system_prompt": "あなたは日本の臨床医学に精通した医師です。日本医師国家試験の問題に回答します。\n画像が提示された場合は、その画像を医学的に解釈し、問題文の情報と統合して判断してください。\n\n回答形式（必ず守ること）\n・選択肢のある問題：最終行に「答え: 」に続けて選択肢の記号のみを書く。複数選ぶ場合はカンマ区切り。例「答え: a」「答え: a,c」\n・数値を求める問題：最終行に「答え: 」に続けて数値のみを書く。単位や記号を付けない。例「答え: 2.1」\n・「答え: 」の行に記号や数値以外を書かない。括弧・句点・説明を付けない\n・指定された個数を必ず選ぶ",
+ "worked_examples": {
+  "problem_ids": [
+   "100E5",
+   "100A60"
+  ],
+  "source_file": "scripts/prompts/prompt.jsonl",
+  "source_sha256": "fb13e2a56054b6221c38a4179bfe210424b20a4d2628a49881248acfb97c3615"
+ },
+ "temperature": 0,
+ "output_limit_tokens": {
+  "with_reasoning_trace": 8192,
+  "otherwise": 2048,
+  "probe_questions": [
+   "116F72",
+   "116F73"
+  ]
+ },
+ "context_length_tokens": 16384,
+ "concurrent_requests": 1,
+ "retry": {
+  "max_attempts": 3,
+  "backoff_seconds": [
+   5,
+   20,
+   60
+  ],
+  "retry_on": "request failures only"
+ },
+ "software": {
+  "lm_studio": "0.4.25+1",
+  "gguf_runtime": "llama.cpp-mac-arm64-apple-metal-advsimd@2.54.0",
+  "mlx_runtime": "mlx-llm-mac-arm64-apple-metal-advsimd@1.13.1"
+ },
+ "hardware": "Mac Studio, M3 Ultra, 512 GB memory"
+}

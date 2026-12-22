@@ -1,0 +1,7 @@
+Configuration,Format,Questions,Question identifiers
+Llama-3.3-Swallow-70B,Q4_K_S GGUF,3,"116B47, 116D48, 116F38"
+Qwen3-32B,8-bit MLX,2,"116A72, 116F67"
+Qwen3-32B,4-bit MLX,2,"116A72, 116D48"
+gpt-oss-120B,MXFP4 GGUF,1,116F38
+Qwen3-235B-A22B,4-bit MLX,1,116D48
+MiniMax-M2.5,4-bit MLX,1,116F67

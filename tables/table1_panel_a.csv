@@ -1,0 +1,19 @@
+Configuration,Architecture,Format,"Output limit, tokens","Correct, n/400","Accuracy, % (95% CI)","Original screen, %"
+Qwen3.5-397B-A17B,MoE (17B),8-bit MLX,"8,192",374,93.50 (90.6–95.7),89.50
+Qwen3.5-397B-A17B,MoE (17B),4-bit MLX,"8,192",367,91.75 (88.6–94.3),87.25
+gpt-oss-120B,MoE,MXFP4 GGUF,"8,192",362,90.50 (87.2–93.2),84.00
+gpt-oss-120B,MoE,8-bit MLX,"8,192",360,90.00 (86.6–92.8),84.50
+Qwen3.5-27B,Dense,8-bit MLX,"8,192",358,89.50 (86.1–92.3),87.25
+Qwen3.5-122B-A10B,MoE (10B),4-bit MLX,"8,192",357,89.25 (85.8–92.1),86.25
+Qwen3-235B-A22B-2507,MoE (22B),8-bit MLX,"2,048",352,88.00 (84.4–91.0),86.00
+Qwen3-235B-A22B,MoE (22B),4-bit MLX,"8,192",348,87.00 (83.3–90.1),84.25
+GPT-OSS-Safeguard-120B,MoE,MXFP4 MLX,"8,192",345,86.25 (82.5–89.5),85.25
+Qwen3-Next-80B,MoE (3B),8-bit MLX,"2,048",344,86.00 (82.2–89.2),83.50
+Qwen3-32B,Dense,8-bit MLX,"8,192",343,85.75 (81.9–89.0),79.25
+MiniMax-M2.5,MoE,4-bit MLX,"8,192",340,85.00 (81.1–88.4),83.00
+Qwen3-VL-32B,Dense (VL),8-bit MLX,"2,048",337,84.25 (80.3–87.7),82.75
+Nemotron-3-Nano,Hybrid MoE (3B),8-bit MLX,"8,192",336,84.00 (80.0–87.5),80.25
+Qwen3-Swallow-30B-A3B-SFT,MoE (3B),8-bit MLX,"8,192",327,81.75 (77.6–85.4),78.50
+Qwen3-32B,Dense,4-bit MLX,"8,192",325,81.25 (77.1–85.0),78.75
+Qwen3-30B-A3B-2507,MoE (3B),8-bit MLX,"2,048",323,80.75 (76.5–84.5),78.75
+Llama-3.3-Swallow-70B,Dense,Q4_K_S GGUF,"2,048",312,78.00 (73.6–82.0),78.00

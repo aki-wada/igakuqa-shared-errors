@@ -1,0 +1,62 @@
+{
+ "frozen_configuration_records": {
+  "hp18_frozen.json": "e27b6f6a4549a4c9e109cd599ae3e97adb4edf50f4aede38b23d7a5aee9820ef",
+  "hp18_frozen_part2.json": "9c4542f0190ad1a26fca90ebef38105180ea4e1e6295af0cc02748f1c7f8fc02"
+ },
+ "scored_files": {
+  "hp18-qwen3.5-397b-a17b-8bit": "c2491ea7b5044fe111bfe98ed3871be50b4421881b0062f42e338eb86c8c41db",
+  "hp18-qwen3.5-27b-8bit": "63a872b307b247b5f29d241e0814b0132f4ab83bbece3f8c0a30f812f17d3521",
+  "hp18-qwen3.5-397b-a17b-4bit": "7e4d4ecfdf32d2e59ec9543bc83e24dd3c685a404bd7cd658aa51d9e85a5b187",
+  "hp18-qwen3.5-122b-a10b-4bit": "9a434f4b021390da054232bf134eb639bb4dec70877f4eeddd59f388f43c6ad3",
+  "hp18-qwen3-235b-a22b-2507-8bit": "56d54f7cff008d365bb4bdbc654636a1122253778a4a7d51a25b160378e04bb6",
+  "hp18-gpt-oss-safeguard-120b-mxfp4": "b83a88451e51f5381f33c8e1ad58997970adef061fd35b27879a1d4c75a341a7",
+  "hp18-gpt-oss-120b-mlx-8bit": "0bc77cf2981f521a339d019316098102881005dbb67cfd91f5ef005fd3f275ed",
+  "hp18-qwen3-235b-a22b-4bit": "3cd06e0d6a285b93812262d9731012ba347f048d580472e3e7000473a0028a9b",
+  "hp18-gpt-oss-120b-gguf-mxfp4": "85a741447d3dd2a659af452de6b3da078db9c22e6f863d39481210a33d61e627",
+  "hp18-qwen3-next-80b-8bit": "41554a0775c2ebab22889d92cdb4c220170bc895a01a77af9f3ee0e7f76cd40b",
+  "hp18-minimax-m2.5-4bit": "619880cbcc2b7162c15874cc6e0de42a6d7a75d1c2a39d3c8744b417175548f6",
+  "hp18-qwen3-vl-32b-8bit": "459b958f092922023dcf01789d596ae64a8093364f9caa8d061181e5784b2c2a",
+  "hp18-nemotron-3-nano-8bit": "2e23d19f83b54f7469a98cf5cb92bb46b3686d775fb8d0ddba90a050315165c5",
+  "hp18-qwen3-32b-8bit": "75a02e9b1f6b67bd6e3181223326269735834f882a7a8cc741abe2bf1dacd214",
+  "hp18-qwen3-30b-a3b-2507-8bit": "dca56a0d1981286206759d144f9de165f865532f488af0655933825c58cb123b",
+  "hp18-qwen3-32b-4bit": "7f012e04914e2da9fddf69be85c140b0ca4296a022c8f63f3916559ad2a4dc14",
+  "hp18-qwen3-swallow-30b-a3b-8bit": "73a36e5c4130d7e99857ecb9531c192b7cc3b80df97a9fbe05607d910ef3abef",
+  "hp18-llama-3.3-swallow-70b-q4ks": "b741c48b955e23b8c80fbea3d114ab823c2cc4d2324cca487b0592a8c35a105a"
+ },
+ "raw_response_files": {
+  "hp18-qwen3.5-397b-a17b-8bit": "8a72c9c048af504918cad2d058cb11d5bd7bfc8817ad8fc377be86b40f53fb1d",
+  "hp18-qwen3.5-27b-8bit": "edd87ab7fc2bc304d5a58ec9c8d2e49ff885c12e25b8dcb4b87943be385b8be6",
+  "hp18-qwen3.5-397b-a17b-4bit": "24f3a6ae9f09f271344cde94e1e3628f9ac09784b05bca6c55fbceec46126268",
+  "hp18-qwen3.5-122b-a10b-4bit": "4243dd3a71ab7a7cee4a51564f075c49bd8464c2c887a421fce9e56459ef21fa",
+  "hp18-qwen3-235b-a22b-2507-8bit": "f2bb6f27d966bff161d204c198b8c3539d00ff98a0e159c15b47b9e6100f6ed8",
+  "hp18-gpt-oss-safeguard-120b-mxfp4": "cd0ca30af20a017a2e29d88056622191abb44e048d113135e46ada8d4c613077",
+  "hp18-gpt-oss-120b-mlx-8bit": "ec655eb7fb2f400acf48614f394d83cd7f95f9c0711b218a758e43cff72abb61",
+  "hp18-qwen3-235b-a22b-4bit": "13af5e507686b1929d556a7e1a07abcd3b089600b5b47fb14f32a01817be7225",
+  "hp18-gpt-oss-120b-gguf-mxfp4": "2c7d6cfb275248d1255fe82673caff2d95189f839a284546cc72a85ecbf49fb6",
+  "hp18-qwen3-next-80b-8bit": "0fd562da3584840678d597f06fed050fad9ec7c549219dfac3fb296d4aea63e6",
+  "hp18-minimax-m2.5-4bit": "193a69138688234ca41d6af9ffeee4d06dc474757dea77ef6c364106f0dcceed",
+  "hp18-qwen3-vl-32b-8bit": "9a6569c6048cab633b7da050c145ce6d5119a1d2c9f1459c78340388ab27ea14",
+  "hp18-nemotron-3-nano-8bit": "e251b1eca623cca24058be74a9c2982f14a0eb742a130e74462ba57ba67bed71",
+  "hp18-qwen3-32b-8bit": "5efd09202bb46ec9b333a609fe67c93df4366ce4ec27cd59abb3ff3da3e952fd",
+  "hp18-qwen3-30b-a3b-2507-8bit": "90e16ad6de0d8dda965012058f27f6fcb1ee30b322f26f1521aaa457986f7845",
+  "hp18-qwen3-32b-4bit": "30b027fe1d33c1aede53cb903cbfa264e7d38ecfbfdb7ced081d814d755f8397",
+  "hp18-qwen3-swallow-30b-a3b-8bit": "75a12f102dfb539793ab93c78e01869b8e787820c51a44fbc1be813a9546811f",
+  "hp18-llama-3.3-swallow-70b-q4ks": "8d7a75b6a1fa008c8c8482c453946e675b8454e1b1812ec715b33ee6714aada7"
+ },
+ "analysis_outputs": {
+  "full_cohort_verification.json": "ad7c51bfe124cdd443897aea3c24fd2a77dac7fe5f22366f74ffa701bfe9b94a",
+  "hp18_manuscript_numbers.json": "409d54b07b3faa2c9441bcd020d8175531f4bb241ef935220cec88d9921dcaf8",
+  "hp18_reeval.json": "6e77e7c0cdc365c0ca6273f335873c281f4668406f9278361cce2ef89f10f0d4"
+ },
+ "evaluation_code": {
+  "scripts/evaluate_mm_v2.py": "901adbf591201307756a47b0969b3bb116bd7449c576a9f14a9f8ee10def9061",
+  "scripts/score_run.py": "809948f763453df348bcfae7f3d2879d99d9df94fd9279f21686041660ac0c2f",
+  "scripts/run_family.py": "d2411df0bbe270ef5b35cc13583441cadbde57fd5afe19babddb724fe400c955",
+  "scripts/manifest_schema.py": "6f1d9895cce0d80e14401202e301f75e24c5c14dc24feb9f2b71fb6951e0f23d",
+  "scripts/answer_parser.py": "2a90e4c5acd38eabc4918b69857e20bf30f3100dc9693119f3ec8c75bef4c1d3",
+  "scripts/vignette.py": "492e316c3f12638ce0d55ae6dd050d23333a70f3e1bf2c47d7cb7f16dd40361c",
+  "scripts/artifact_check.py": "cf80422c51bb1d43d76fc56764261b73c266caccad7d2909a6ec597a76117d67",
+  "scripts/preflight_text.py": "aa45ee6e86f8036d73a3437e137404e04329c56d85a395293a323b5dd132c561",
+  "scripts/load_model.cjs": "a98284ada8ca55fc5acadba6fb79e2fae8ddcb39ac39cf91c6a1e83253754b68"
+ }
+}

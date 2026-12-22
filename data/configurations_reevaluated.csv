@@ -1,0 +1,19 @@
+config_id,configuration,architecture,format,format_differs_from_original_record,family,model_source,size_gb,output_limit_tokens,original_screen_correct
+hp18-qwen3.5-397b-a17b-8bit,Qwen3.5-397B-A17B,MoE (17B),8-bit MLX,no,Qwen3.5,mlx-community/Qwen3.5-397B-A17B-8bit,421.141,8192,358
+hp18-qwen3.5-27b-8bit,Qwen3.5-27B,Dense,8-bit MLX,no,Qwen3.5,mlx-community/Qwen3.5-27B-8bit,29.528,8192,349
+hp18-qwen3.5-397b-a17b-4bit,Qwen3.5-397B-A17B,MoE (17B),4-bit MLX,no,Qwen3.5,mlx-community/Qwen3.5-397B-A17B-4bit,223.888,8192,349
+hp18-qwen3.5-122b-a10b-4bit,Qwen3.5-122B-A10B,MoE (10B),4-bit MLX,yes,Qwen3.5,mlx-community/Qwen3.5-122B-A10B-4bit,69.621,8192,345
+hp18-qwen3-235b-a22b-2507-8bit,Qwen3-235B-A22B-2507,MoE (22B),8-bit MLX,no,Qwen3,lmstudio-community/Qwen3-235B-A22B-Instruct-2507-MLX-8bit,249.804,2048,344
+hp18-gpt-oss-safeguard-120b-mxfp4,GPT-OSS-Safeguard-120B,MoE,MXFP4 MLX,yes,GPT-OSS,lmstudio-community/gpt-oss-safeguard-120b-MLX-MXFP4,62.160,8192,341
+hp18-gpt-oss-120b-mlx-8bit,gpt-oss-120B,MoE,8-bit MLX,no,GPT-OSS,lmstudio-community/gpt-oss-120b-MLX-8bit,124.197,8192,338
+hp18-qwen3-235b-a22b-4bit,Qwen3-235B-A22B,MoE (22B),4-bit MLX,yes,Qwen3,mlx-community/Qwen3-235B-A22B-4bit,132.258,8192,337
+hp18-gpt-oss-120b-gguf-mxfp4,gpt-oss-120B,MoE,MXFP4 GGUF,no,GPT-OSS,lmstudio-community/gpt-oss-120b-GGUF/gpt-oss-120b-MXFP4-00001-of-00002.gguf,63.387,8192,336
+hp18-qwen3-next-80b-8bit,Qwen3-Next-80B,MoE (3B),8-bit MLX,no,Qwen3,lmstudio-community/Qwen3-Next-80B-A3B-Instruct-MLX-8bit,84.672,2048,334
+hp18-minimax-m2.5-4bit,MiniMax-M2.5,MoE,4-bit MLX,yes,MiniMax,lmstudio-community/MiniMax-M2.5-MLX-4bit,128.683,8192,332
+hp18-qwen3-vl-32b-8bit,Qwen3-VL-32B,Dense (VL),8-bit MLX,no,Qwen3-VL,lmstudio-community/Qwen3-VL-32B-Instruct-MLX-8bit,36.017,2048,331
+hp18-nemotron-3-nano-8bit,Nemotron-3-Nano,Hybrid MoE (3B),8-bit MLX,no,Nemotron,lmstudio-community/NVIDIA-Nemotron-3-Nano-30B-A3B-MLX-8bit,33.577,8192,321
+hp18-qwen3-32b-8bit,Qwen3-32B,Dense,8-bit MLX,no,Qwen3,lmstudio-community/Qwen3-32B-MLX-8bit,34.827,8192,317
+hp18-qwen3-30b-a3b-2507-8bit,Qwen3-30B-A3B-2507,MoE (3B),8-bit MLX,no,Qwen3,lmstudio-community/Qwen3-30B-A3B-Instruct-2507-MLX-8bit,32.457,2048,315
+hp18-qwen3-32b-4bit,Qwen3-32B,Dense,4-bit MLX,no,Qwen3,lmstudio-community/Qwen3-32B-MLX-4bit,18.446,8192,315
+hp18-qwen3-swallow-30b-a3b-8bit,Qwen3-Swallow-30B-A3B-SFT,MoE (3B),8-bit MLX,no,Qwen3-Swallow,tocchitocchi/Qwen3-Swallow-30B-A3B-SFT-v0.2-MLX-8bit,32.452,8192,314
+hp18-llama-3.3-swallow-70b-q4ks,Llama-3.3-Swallow-70B,Dense,Q4_K_S GGUF,yes,Llama-3.3-Swallow,mmnga/tokyotech-llm-Llama-3.3-Swallow-70B-Instruct-v0.4-gguf/tokyotech-llm-Llama-3.3-Swallow-70B-Instruct-v0.4-Q4_K_S.gguf,40.347,2048,312

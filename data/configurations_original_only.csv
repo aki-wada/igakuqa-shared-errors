@@ -1,0 +1,23 @@
+config_id,configuration,architecture,format_as_recorded,prompt
+orig-qwen3-vl-30b-8-bit,Qwen3-VL-30B,"MoE (3B, VL)",8-bit,format_strict
+orig-gpt-oss-swallow-20b-8-bit,GPT-OSS-Swallow-20B,MoE,8-bit,format_strict
+orig-fallen-command-a-111b-8-bit,Fallen-Command-A-111B,Dense,8-bit,format_strict
+orig-llama-4-scout-4-bit,Llama 4 Scout,MoE (17B),4-bit,baseline
+orig-mistral-small-3.2-8-bit,Mistral-Small-3.2,Dense,8-bit,baseline
+orig-mistral-large-2407-8-bit,Mistral-Large-2407,Dense,8-bit,baseline
+orig-shisa-v2.1-llama3.3-70b-8-bit,Shisa-v2.1-Llama3.3-70B,Dense,8-bit,format_strict
+orig-magistral-small-8-bit,Magistral-Small,Dense,8-bit,baseline
+orig-magistral-small-2509-8-bit,Magistral-Small-2509,Dense,8-bit,baseline
+orig-ministral-3-14b-reasoning-8-bit,Ministral-3-14B-Reasoning,Dense,8-bit,baseline
+orig-gpt-oss-20b-8-bit,gpt-oss-20B,MoE,8-bit,format_strict
+orig-llama-3.3-70b-instruct-8-bit,Llama-3.3-70B-Instruct,Dense,8-bit,baseline
+orig-qwen3-14b-8-bit,Qwen3-14B,Dense,8-bit,format_strict
+orig-medgemma-27b-8-bit,MedGemma-27B,Dense,8-bit,baseline
+orig-gpt-oss-20b-mxfp4,gpt-oss-20B,MoE,MXFP4,baseline
+orig-qwen3-vl-8b-8-bit,Qwen3-VL-8B,Dense (VL),8-bit,baseline
+orig-gemma-3-27b-8-bit,Gemma-3-27B,Dense,8-bit,chain_of_thought
+orig-qwen3-vl-8b-4-bit,Qwen3-VL-8B,Dense (VL),4-bit,baseline
+orig-phi-4-8-bit,Phi-4,Dense,8-bit,format_strict
+orig-qwen3-vl-4b-8-bit,Qwen3-VL-4B,Dense (VL),8-bit,baseline
+orig-qwen3-vl-4b-4-bit,Qwen3-VL-4B,Dense (VL),4-bit,baseline
+orig-openbiollm-70b-q4-k-m,OpenBioLLM-70B,Dense,Q4_K_M,baseline

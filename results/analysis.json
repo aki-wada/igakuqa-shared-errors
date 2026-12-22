@@ -1,0 +1,42 @@
+{
+ "accuracy": {
+  "mean_400": 86.25,
+  "min_400": 78.0,
+  "max_400": 93.5,
+  "mean_395": 86.7089,
+  "examinees_395": 84.3165
+ },
+ "same_wrong_answer_from_nine_or_more": 15,
+ "single_choice": {
+  "eligible": 25,
+  "shared": 20,
+  "expected_by_chance": 4.0415,
+  "simulations_reaching_observed": 0,
+  "examinee_one_option_at_least_half": 20,
+  "same_top_option": 11,
+  "same_top_option_among_shared": 10,
+  "responses_with_several_letters": 6,
+  "without_those_responses": {
+   "eligible": 24,
+   "shared": 19,
+   "expected_by_chance": 4.0281
+  }
+ },
+ "pneumothorax_and_116C67": {
+  "116E44": {
+   "original_selected_flagged": 16,
+   "reevaluation_correct": 18,
+   "reevaluation_selected_flagged": 0
+  },
+  "116C67": {
+   "original_selected_flagged": 14,
+   "reevaluation_correct": 17,
+   "reevaluation_selected_flagged": 0
+  }
+ },
+ "kappa_with_majority_of_other_configurations": 0.5295,
+ "direction": {
+  "examinees_75_or_more_models_below_half": 16,
+  "examinees_below_half_models_75_or_more": 13
+ }
+}

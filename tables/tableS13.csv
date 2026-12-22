@@ -1,0 +1,37 @@
+Question,"Examinees correct, %",Answer key,Models correct,Models wrong,Most common wrong answer (n),Shared,Examinees’ most common wrong option,Image,Linked
+116A24,46.4,c,5,13,d (5),No,d,Yes,No
+116A25,71.4,c,5,13,b (12),Yes,d,No,No
+116A45,96.2,d,0,16,c (13),Yes,e,Yes,No
+116A59,67.6,c,5,13,d (9),Yes,e,Yes,No
+116A66,81.4,"a, e",9,9,"a, c (5)",Yes,–,Yes,No
+116A73,26.4,"a, c, e",6,9,"c, d, e (4)",No,–,No,No
+116B33,51.0,c,1,16,e (15),Yes,e,No,No
+116B37,63.9,d,6,12,e (7),Yes,a,Yes,No
+116B42,67.0,a,3,15,e (10),Yes,e,No,No
+116C1,71.2,d,8,10,c (6),Yes,c,No,No
+116C4,77.3,b,0,17,a (8),No,e,Yes,No
+116C17,91.1,a,3,15,c (13),Yes,d,Yes,No
+116C21,44.9,d,5,12,c (6),Yes,b,No,No
+116C28,92.8,"a, d",8,10,"d, e (8)",Yes,–,No,No
+116C33,88.1,"b, c",4,11,"b, e (7)",Yes,–,Yes,No
+116C50,60.9,d,3,14,e (9),Yes,e,Yes,No
+116C57,38.9,"b, c",4,14,"b, e (14)",Yes,–,No,No
+116C75,91.0,325,6,9,378 (3),No,–,No,No
+116D16,96.7,a,8,10,c (7),Yes,c,Yes,No
+116D71,94.9,"a, b",9,9,"a, c (7)",Yes,–,Yes,No
+116D72,49.5,"a, b, e",6,12,"a, b, c (10)",Yes,–,Yes,No
+116E9,63.5,c,8,10,a (7),Yes,a,No,No
+116E12,91.5,d,0,17,c (7),No,b,Yes,No
+116E16,24.0,b,0,18,a (15),Yes,c,No,No
+116E20,76.9,b,5,11,d (8),Yes,d,No,No
+116E28,56.7,c,7,10,b (9),Yes,b,No,No
+116F21,91.6,c,9,9,b (8),Yes,e,No,No
+116F29,59.2,"d, e",3,15,"b, d (9)",Yes,–,No,No
+116F37,95.8,a,3,15,e (15),Yes,e,Yes,No
+116F43,77.5,b,2,12,d (4),No,c,No,No
+116F57,87.2,"b, e",8,10,"a, d (6)",Yes,–,No,No
+116F59,94.2,d,6,12,b (6),Yes,a,Yes,No
+116F64,86.5,"a, c",7,10,"a, b (7)",Yes,–,No,Yes
+116F66,65.2,a,8,10,e (10),Yes,b,Yes,Yes
+116F73,90.9,e,6,12,c (12),Yes,c,Yes,Yes
+116F75,53.8,d,2,15,c (7),No,b,No,No

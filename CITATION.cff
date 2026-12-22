@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "If you use this code or data, please cite the preprint."
+title: "Code and data for: Open-weight large language models in medical question answering: an item-level audit of shared failures"
+type: dataset
+version: 1.0.0
+authors:
+  - {family-names: Wada, given-names: Akihiko}
+  - {family-names: Akashi, given-names: Toshiaki}
+  - {family-names: Irie, given-names: Ryusuke}
+  - {family-names: Amano, given-names: Maki}
+  - {family-names: Kamagata, given-names: Koji}
+repository-code: "https://github.com/aki-wada/igakuqa-shared-errors"
