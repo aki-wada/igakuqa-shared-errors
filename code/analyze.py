@@ -113,7 +113,7 @@ def summary(k, j):
 
 
 def interval(values):
-    return [r4(np.percentile(values, 2.5)), r4(np.percentile(values, 97.5))]
+    return [np.percentile(values, 2.5), np.percentile(values, 97.5)]
 
 
 def bootstrap_questions(correct, examinee_correct):
@@ -143,7 +143,7 @@ def jackknife(correct, examinee_correct):
     full = summary(*agreement(correct, examinee_correct))
     left_out = np.array([summary(*agreement(np.delete(correct, i, 0), examinee_correct)) for i in range(n)])
     se = np.sqrt((n - 1) / n * ((left_out - left_out.mean(0)) ** 2).sum(0))
-    return [[r4(a - 1.96 * s), r4(a + 1.96 * s)] for a, s in zip(full, se)]
+    return [[a - 1.96 * s, a + 1.96 * s] for a, s in zip(full, se)]
 
 
 # ---------------------------------------------------------------- shared errors expected by chance
@@ -220,7 +220,7 @@ def main():
 
     # Table 2 and Table S12
     eligible, shared = s.shared_errors()
-    groups = [("Overall", lambda p: True), ("Single choice", lambda p: p not in s.multiple and p not in s.numeric), ("Multiple choice", lambda p: p in s.multiple),
+    groups = [("Overall", lambda p: True), ("Single choice", lambda p: p not in s.multiple and p not in s.numeric), ("More than one answer", lambda p: p in s.multiple),
               ("Numeric", lambda p: p in s.numeric), ("Image referenced", lambda p: p in s.image), ("No image referenced", lambda p: p not in s.image),
               ("Flagged option present", lambda p: p in s.flags), ("No flagged option", lambda p: p not in s.flags)]
     rows = []
@@ -274,8 +274,8 @@ def main():
         rho = stats.spearmanr(s.h[i], model[i])[0]
         z, half = math.atanh(rho), 1.96 / math.sqrt(i.sum() - 3)
         ps = {p for p, x in zip(s.items, i) if x}
-        ci = [r4(math.tanh(z - half)), r4(math.tanh(z + half))]
-        rows.append([name, int(i.sum()), f"{r4(s.h[i].mean()):.1f}", f"{r4(model[i].mean()):.1f}", f"{rhu(r4(rho), 2)} ({rng(ci, 2)})", f"{len(ps & set(shared))}/{len(ps & set(eligible))}"])
+        ci = [math.tanh(z - half), math.tanh(z + half)]
+        rows.append([name, int(i.sum()), f"{s.h[i].mean():.1f}", f"{model[i].mean():.1f}", f"{rhu(rho, 2)} ({rng(ci, 2)})", f"{len(ps & set(shared))}/{len(ps & set(eligible))}"])
     write_table("tableS5", ["Examinee accuracy", "Questions", "Examinee mean, %", "Model mean, %", "Spearman ρ (95% CI)", "Shared errors / eligible questions"], rows)
 
     # Tables S6 and S7
@@ -296,7 +296,7 @@ def main():
                                               reevaluation_selected_flagged=sum(p in x for x in hits.values())) for p in ("116E44", "116C67")}
 
     # Table S9
-    point = [r4(x) for x in summary(*agreement(M, H))]
+    point = summary(*agreement(M, H))
     jk, bc, bq = jackknife(M, H), bootstrap_configurations(M, H), bootstrap_questions(M, H)
     rows = []
     for i, (name, digits) in enumerate((("Mean κ, model and examinee aggregate", 3), ("Mean κ, model pairs", 3), ("Difference in κ", 3), ("Ratio of κ", 2),
@@ -310,7 +310,7 @@ def main():
     matched[np.argsort(s.h, kind="stable")[:n_errors]] = False
     rows = []
     for name, correct in [(f"≥{t}% correct" + (" (primary)" if t == 50 else ""), s.h >= t) for t in (50, 60, 70, 75, 80)] + [("Number of errors matched to models", matched)]:
-        v = [r4(x) for x in summary(*agreement(M, correct))]
+        v = summary(*agreement(M, correct))
         rows.append([name, int((~correct).sum()), rhu(v[0], 3), rhu(v[2], 3), rng(bootstrap_configurations(M, correct)[2]), rng(bootstrap_questions(M, correct)[2])])
     write_table("tableS10", ["Definition", "Aggregate errors", "Mean κ with aggregate", "Difference in κ", "95% CI, configurations", "95% CI, questions"], rows)
     others = [kappa((M.sum(0) - M[i]) > (n - 1) / 2, M[i]) for i in range(n)]
@@ -320,7 +320,7 @@ def main():
     def difference(keep, items=None):
         i = [k for k, c in enumerate(s.cohort) if keep(c)]
         q = [k for k, p in enumerate(s.items) if items is None or p in items]
-        return [len(i), len(q), rhu(r4(summary(*agreement(M[np.ix_(i, q)], H[q]))[2]), 3)]
+        return [len(i), len(q), rhu(summary(*agreement(M[np.ix_(i, q)], H[q]))[2], 3)]
     rows = [["All configurations (primary)", *difference(lambda c: True)]]
     for f in sorted({c["family"] for c in s.config.values()}):
         rows.append([f"Without {f}", *difference(lambda c: s.config[c]["family"] != f)])

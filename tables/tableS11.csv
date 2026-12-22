@@ -7,7 +7,7 @@ Without Nemotron,17,395,0.252
 Without Qwen3,12,395,0.240
 Without Qwen3-Swallow,17,395,0.247
 Without Qwen3-VL,17,395,0.246
-Without Qwen3.5,14,395,0.264
+Without Qwen3.5,14,395,0.263
 Without all Qwen-related configurations,6,395,0.243
 Accuracy on 400 questions within 3 points of examinees,8,395,0.269
 Accuracy on 395 questions within 3 points of examinees,8,395,0.296

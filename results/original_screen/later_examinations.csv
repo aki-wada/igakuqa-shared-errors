@@ -1,5 +1,5 @@
 configuration,exam_119_pct,exam_120_pct
-Qwen3-235B-A22B-Thinking-2507,93.50,92.25
+Qwen3-235B-A22B-thinking-2507,93.50,92.25
 "Qwen3.5-397B-A17B, 4-bit",93.25,91.50
 "Qwen3.5-27B, 8-bit",89.00,90.75
 "Qwen3.5-397B-A17B, 8-bit",94.25,90.50
@@ -9,9 +9,9 @@ gpt-oss-120B,85.50,83.75
 Llama-3.3-Swallow-70B,79.00,82.00
 Qwen3-32B,79.75,78.75
 Shisa-v2.1-Llama3.3-70B,75.00,77.75
-Qwen3-Swallow-30B-A3B-SFT,74.00,75.50
+"Qwen3-Swallow-30B-A3B-SFT, 8-bit",74.00,75.50
 MedGemma-27B,66.00,74.75
 Gemma-3-27B,64.75,71.75
-Llama3-OpenBioLLM-70B,60.25,64.25
+"OpenBioLLM-70B, Q8_0 GGUF",60.25,64.25
 Nemotron-3-Nano-4B,49.75,56.75
-GPT-OSS-Swallow-120B-RLᵃ,1.50,2.00
+GPT-OSS-Swallow-120B-RL,1.50,2.00

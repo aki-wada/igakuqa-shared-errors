@@ -39,11 +39,11 @@ def figure1():
     def arrow(start, end):
         ax.annotate("", xy=end, xytext=start, arrowprops=dict(arrowstyle="-|>", color="#7a7a7a", lw=1.2, shrinkA=0, shrinkB=0))
     box(4, 84, 56, 14, f"Screen on Section A ({n_section_a + n_below + n_re} configurations)", "75 questions, up to five prompts\nOriginal procedure")
-    box(4, 62, 56, 14, f"Full examination ({n_below + n_re} configurations)", "400 questions, prompt selected after screening\nOriginal procedure")
-    box(4, 36, 56, 18, f"Re-evaluation (all {n_re} configurations at ≥78%)",
+    box(4, 62, 56, 14, f"Full examination ({n_below + n_re} configurations)", "400 questions, one prompt per configuration\nOriginal procedure")
+    box(4, 36, 56, 18, f"Re-evaluation ({n_re} configurations at ≥78%)",
         "400 questions, one common text-only prompt\nCase histories restored for 30 linked questions\nCohort fixed before re-evaluation", "#eaf2fc", BLUE)
     box(4, 10, 56, 18, "Item-level analysis (395 questions)",
-        "Questions with examinee accuracy data\nPrimary: shared wrong answers among models\nAgreement between models and with examinees", "#eaf2fc", BLUE)
+        "Questions with examinee accuracy data\nShared wrong answers among models\nAgreement between models and with examinees", "#eaf2fc", BLUE)
     box(70, 64, 28, 10, f"Not advanced (n = {n_section_a})", "Section A only")
     box(70, 40, 28, 10, f"Below 78% (n = {n_below})", "Not re-evaluated")
     for top, bottom in ((84, 76), (62, 54), (36, 28)):
@@ -54,7 +54,7 @@ def figure1():
     save(fig, "figure1_study_flow")
 
 
-def figure2(s):
+def figure_difficulty(s):
     model = 100 * s.correct.mean(0)
     fig, ax = plt.subplots(figsize=(7, 4.1))
     ticks = []
@@ -74,10 +74,10 @@ def figure2(s):
     ax.tick_params(length=0)
     handles = [Patch(fc=to_rgba(c, 0.25), ec=c) for c in (ORANGE, BLUE)] + [plt.Line2D([], [], ls="", marker="D", ms=5, mfc="white", mec=MUTED)]
     ax.legend(handles, ["Examinees", "Language models (18 configurations)", "Mean"], loc="lower center", bbox_to_anchor=(0.5, 1.0), ncol=3, frameon=False, fontsize=8.5)
-    save(fig, "figure2_difficulty")
+    save(fig, "figure3_difficulty")
 
 
-def figure3(s):
+def figure_shared_errors(s):
     eligible, shared = s.shared_errors()
     rows = []
     for p in eligible:
@@ -105,12 +105,12 @@ def figure3(s):
         ax.plot([18.35, 18.35], [a - 0.38, b + 0.38], color="#9a9a9a", lw=1, clip_on=False)
         ax.text(18.65, (a + b) / 2, text, va="center", fontsize=8.5, clip_on=False)
     ax.legend([Patch(color=c) for *_, c in parts], [p[0] for p in parts], loc="lower center", bbox_to_anchor=(0.5, 1.0), ncol=4, frameon=False, fontsize=8, handlelength=1.1, columnspacing=1.2)
-    save(fig, "figure3_shared_errors")
+    save(fig, "figure2_shared_errors")
 
 
 if __name__ == "__main__":
     study = Study()
     figure1()
-    figure2(study)
-    figure3(study)
+    figure_shared_errors(study)
+    figure_difficulty(study)
     print("figures/ written")

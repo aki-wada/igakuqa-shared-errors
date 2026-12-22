@@ -47,10 +47,11 @@ def load_igakuqa():
 
 
 def round_half_up(x, digits):
-    return str(Decimal(str(x)).quantize(Decimal(1).scaleb(-digits), rounding=ROUND_HALF_UP)).replace("-", "\u2212")
+    return str(Decimal(repr(float(x))).quantize(Decimal(1).scaleb(-digits), rounding=ROUND_HALF_UP)).replace("-", "\u2212")
 
 
 def r4(x):
+    """Rounding for results/analysis.json only. Tables are rounded once, from unrounded values."""
     return round(float(x), 4)
 
 

@@ -6,7 +6,7 @@ Eighteen configurations of open-weight models answered all 400 questions of the 
 
 ## What is not here
 
-- **Examination text, answer key and examinee statistics.** They come from [IgakuQA](https://github.com/jungokasai/IgakuQA), which does not state a licence, so they are not redistributed. The scripts read them from your own copy. The few values printed in the paper's tables (for example Table S13) also appear in `tables/`.
+- **Examination text, answer key and examinee statistics.** They come from [IgakuQA](https://github.com/jungokasai/IgakuQA), which does not state a license, so they are not redistributed. The scripts read them from your own copy. The few values printed in the paper's tables (for example Table S13) also appear in `tables/`.
 - **Images.** No image was given to the models.
 - **Complete model responses.** Some of them repeat the examination text. They are available from the corresponding author on reasonable request.
 
@@ -45,7 +45,7 @@ python code/score_responses.py my-model
 |---|---|
 | `results/reevaluation/scored_answers.csv` | Extracted answer and correctness, 18 configurations × 400 questions |
 | `results/original_screen/item_results.csv` | Selected options and correctness in the original screen, 40 configurations × 400 questions |
-| `results/original_screen/later_examinations.csv` | Accuracy on the 119th and 120th examinations (Table S8) |
+| `results/original_screen/later_examinations.csv` | Accuracy on the 119th and 120th examinations with the original procedure (Table S8, which explains three questions with wrong options and one answer-key difference) |
 | `results/analysis.json` | Numbers that are quoted in the text but not in a table |
 | `tables/`, `figures/` | Output of the scripts |
 | `data/configurations_*.csv` | Configurations: re-evaluated (18), original screen only (22), and all that were screened (62) |
@@ -65,10 +65,14 @@ python code/score_responses.py my-model
 | `answer` | Selected options, or a number for the three numeric questions. Empty unless `status` is `ok`. |
 | `correct` | 1 or 0 |
 
+### Questions scored differently in the official examination
+
+Four questions were excluded from official scoring (116A34, 116B43, 116C36 and 116D64), and four combinations of answers were accepted for 116A71. Here all 400 questions are scored with the IgakuQA key. IgakuQA has no examinee statistics for these five questions, so the 395-question analyses leave them out.
+
 ### Notes on the original screen
 
 The original screen presented 30 linked questions without their case history and used a different prompt and scoring procedure for each configuration. Use it only for comparison with Table 1 (Panel B) and Table S7. For the 18 configurations that were later re-evaluated, the file contains the best-scoring prompt within each section. This gives 345 correct answers for Qwen3-235B-A22B-2507, compared with 344 in Table 1. `selected_options` lists the option letters found in the stored prediction. It is empty when none could be read, including the numeric questions. Some predictions of the original screen were stored only in part.
 
-## Licence
+## License
 
-Code is released under the MIT License (`LICENSE`). The files in `data/`, `results/`, `tables/` and `figures/` are released under CC BY 4.0 (`LICENSE-DATA`). These licences do not cover the examination, IgakuQA or the models.
+Code is released under the MIT License (`LICENSE`). The files in `data/`, `results/`, `tables/` and `figures/` are released under CC BY 4.0 (`LICENSE-DATA`). These licenses do not cover the examination, IgakuQA or the models.
