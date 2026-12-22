@@ -1,5 +1,5 @@
 Analysis,Configurations,Questions,Difference in κ
-All configurations (primary),18,395,0.248
+All configurations (main),18,395,0.248
 Without GPT-OSS,15,395,0.234
 Without Llama-3.3-Swallow,17,395,0.261
 Without MiniMax,17,395,0.255

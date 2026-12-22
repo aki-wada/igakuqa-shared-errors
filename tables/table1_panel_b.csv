@@ -1,23 +1,23 @@
 Configuration,Architecture,Format as recorded,"Correct, n/400","Accuracy, % (95% CI)",Prompt
-Qwen3-VL-30B,"MoE (3B, VL)",8-bit,311,77.75 (73.4–81.7),format strict
-GPT-OSS-Swallow-20B,MoE,8-bit,311,77.75 (73.4–81.7),format strict
-Fallen-Command-A-111B,Dense,8-bit,311,77.75 (73.4–81.7),format strict
+Qwen3-VL-30B,"MoE (3B, VL)",8-bit,311,77.75 (73.4–81.7),format-strict
+GPT-OSS-Swallow-20B,MoE,8-bit,311,77.75 (73.4–81.7),format-strict
+Fallen-Command-A-111B,Dense,8-bit,311,77.75 (73.4–81.7),format-strict
 Llama 4 Scout,MoE (17B),4-bit,310,77.50 (73.1–81.5),baseline
 Mistral-Small-3.2,Dense,8-bit,307,76.75 (72.3–80.8),baseline
 Mistral-Large-2407,Dense,8-bit,303,75.75 (71.2–79.9),baseline
-Shisa-v2.1-Llama3.3-70B,Dense,8-bit,297,74.25 (69.7–78.5),format strict
+Shisa-v2.1-Llama3.3-70B,Dense,8-bit,297,74.25 (69.7–78.5),format-strict
 Magistral-Small,Dense,8-bit,297,74.25 (69.7–78.5),baseline
 Magistral-Small-2509,Dense,8-bit,296,74.00 (69.4–78.2),baseline
 Ministral-3-14B-Reasoning,Dense,8-bit,291,72.75 (68.1–77.1),baseline
-gpt-oss-20B,MoE,8-bit,290,72.50 (67.8–76.8),format strict
+gpt-oss-20B,MoE,8-bit,290,72.50 (67.8–76.8),format-strict
 Llama-3.3-70B-Instruct,Dense,8-bit,289,72.25 (67.6–76.6),baseline
-Qwen3-14B,Dense,8-bit,287,71.75 (67.1–76.1),format strict
+Qwen3-14B,Dense,8-bit,287,71.75 (67.1–76.1),format-strict
 MedGemma-27B,Dense,8-bit,287,71.75 (67.1–76.1),baseline
 gpt-oss-20B,MoE,MXFP4,284,71.00 (66.3–75.4),baseline
 Qwen3-VL-8B,Dense (VL),8-bit,279,69.75 (65.0–74.2),baseline
-Gemma-3-27B,Dense,8-bit,271,67.75 (62.9–72.3),chain of thought
+Gemma-3-27B,Dense,8-bit,271,67.75 (62.9–72.3),chain-of-thought
 Qwen3-VL-8B,Dense (VL),4-bit,261,65.25 (60.4–69.9),baseline
-Phi-4,Dense,8-bit,251,62.75 (57.8–67.5),format strict
+Phi-4,Dense,8-bit,251,62.75 (57.8–67.5),format-strict
 Qwen3-VL-4B,Dense (VL),8-bit,242,60.50 (55.5–65.3),baseline
 Qwen3-VL-4B,Dense (VL),4-bit,233,58.25 (53.2–63.1),baseline
 OpenBioLLM-70B,Dense,Q4_K_M,230,57.50 (52.5–62.4),baseline

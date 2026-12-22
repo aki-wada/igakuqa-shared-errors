@@ -213,7 +213,7 @@ def main():
     rows = []
     for r in read_csv("data/configurations_original_only.csv"):
         k = sum(x["correct"] == "1" for x in s.original[r["config_id"]].values())
-        rows.append([r["configuration"], r["architecture"], r["format_as_recorded"], k, f"{k / 4:.2f} ({exact_interval(k)})", r["prompt"].replace("_", " ").replace("japanese", "Japanese")])
+        rows.append([r["configuration"], r["architecture"], r["format_as_recorded"], k, f"{k / 4:.2f} ({exact_interval(k)})", r["prompt"].replace("_", "-").replace("japanese", "Japanese")])
     write_table("table1_panel_b", ["Configuration", "Architecture", "Format as recorded", "Correct, n/400", "Accuracy, % (95% CI)", "Prompt"], rows)
     totals = [s.total(c) / 4 for c in s.cohort]
     out["accuracy"] = dict(mean_400=r4(np.mean(totals)), min_400=min(totals), max_400=max(totals), mean_395=r4(100 * M.mean()), examinees_395=r4(s.h.mean()))
@@ -231,7 +231,7 @@ def main():
     unlinked = [p for p in s.items if p not in s.linked]
     single = single_choice_analysis(s)
     rows = []
-    for name, (e, sh) in {"Primary definition": (eligible, shared), "First selected letter only (original rule)": s.shared_errors(first_letter=True),
+    for name, (e, sh) in {"Main definition": (eligible, shared), "First selected letter only (original rule)": s.shared_errors(first_letter=True),
                           "More than half at both steps": s.shared_errors(strict=True), "Linked questions excluded": s.shared_errors(unlinked),
                           "Image-referenced questions excluded": s.shared_errors([p for p in s.items if p not in s.image]),
                           "Single-choice questions only": (single, [r for r in single if r["shared"]])}.items():
@@ -309,7 +309,7 @@ def main():
     matched = np.ones(len(s.items), bool)
     matched[np.argsort(s.h, kind="stable")[:n_errors]] = False
     rows = []
-    for name, correct in [(f"≥{t}% correct" + (" (primary)" if t == 50 else ""), s.h >= t) for t in (50, 60, 70, 75, 80)] + [("Number of errors matched to models", matched)]:
+    for name, correct in [(f"≥{t}% correct" + (" (main)" if t == 50 else ""), s.h >= t) for t in (50, 60, 70, 75, 80)] + [("Number of errors matched to models", matched)]:
         v = summary(*agreement(M, correct))
         rows.append([name, int((~correct).sum()), rhu(v[0], 3), rhu(v[2], 3), rng(bootstrap_configurations(M, correct)[2]), rng(bootstrap_questions(M, correct)[2])])
     write_table("tableS10", ["Definition", "Aggregate errors", "Mean κ with aggregate", "Difference in κ", "95% CI, configurations", "95% CI, questions"], rows)
@@ -321,7 +321,7 @@ def main():
         i = [k for k, c in enumerate(s.cohort) if keep(c)]
         q = [k for k, p in enumerate(s.items) if items is None or p in items]
         return [len(i), len(q), rhu(summary(*agreement(M[np.ix_(i, q)], H[q]))[2], 3)]
-    rows = [["All configurations (primary)", *difference(lambda c: True)]]
+    rows = [["All configurations (main)", *difference(lambda c: True)]]
     for f in sorted({c["family"] for c in s.config.values()}):
         rows.append([f"Without {f}", *difference(lambda c: s.config[c]["family"] != f)])
     acc395 = {c: 100 * M[i].mean() for i, c in enumerate(s.cohort)}
