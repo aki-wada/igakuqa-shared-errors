@@ -174,6 +174,49 @@ def single_choice_analysis(s, drop_multiple_letters=False):
     return rows
 
 
+# ---------------------------------------------------------------- pairs of configurations
+def origin(config_id):
+    """Base model: all Qwen-related configurations count as one origin, and so do all GPT-OSS configurations."""
+    return next((name for name in ("qwen", "gpt-oss") if name in config_id), config_id)
+
+
+def pair_counts(s, items):
+    """For each pair: questions both answered wrongly, with the same wrong answer, and correctly (pairs x questions)."""
+    answers = {c: [(s.answers[c][p]["answer"], s.is_correct(c, p)) for p in items] for c in s.cohort}
+    pairs = list(combinations(s.cohort, 2))
+    both_wrong, same_wrong, both_correct = (np.zeros((len(pairs), len(items))) for _ in range(3))
+    for i, (a, b) in enumerate(pairs):
+        for j, ((x, x_correct), (y, y_correct)) in enumerate(zip(answers[a], answers[b])):
+            if x_correct and y_correct:
+                both_correct[i, j] = 1
+            elif x and y and not x_correct and not y_correct:           # no answer: not an identifiable wrong answer
+                both_wrong[i, j], same_wrong[i, j] = 1, x == y
+    return pairs, both_wrong, same_wrong, both_correct
+
+
+def pair_percentages(both_wrong, same_wrong, both_correct, weights=None):
+    """Per pair: % of the same wrong answer when both are wrong, and % correct when both give the same answer."""
+    w = np.ones((both_wrong.shape[1], 1)) if weights is None else weights
+    wrong, same, correct = both_wrong @ w, same_wrong @ w, both_correct @ w
+    with np.errstate(invalid="ignore", divide="ignore"):                # a resample can leave a pair without a question both got wrong
+        return 100 * same / wrong, 100 * correct / (correct + same)
+
+
+def pair_intervals(s, pairs, counts):
+    """95% intervals of the two means: jackknife over configurations and bootstrap over questions."""
+    n, q = len(s.cohort), len(s.items)
+    r = np.random.default_rng(SEED_QUESTIONS)
+    weights = np.array([np.bincount(r.integers(0, q, q), minlength=q) for _ in range(B)], float).T
+    out = {}
+    for name, value, draws in zip(("same_wrong_answer", "agreed_answer_correct"), pair_percentages(*counts), pair_percentages(*counts, weights)):
+        value = value[:, 0]
+        left_out = np.array([np.mean([v for v, pair in zip(value, pairs) if c not in pair]) for c in s.cohort])
+        half = 1.96 * np.sqrt((n - 1) / n * ((left_out - left_out.mean()) ** 2).sum())
+        out[name] = dict(mean=r4(value.mean()), jackknife_configurations=[r4(value.mean() - half), r4(value.mean() + half)],
+                         bootstrap_questions=[r4(x) for x in interval(np.nanmean(draws, 0))])
+    return out
+
+
 # ---------------------------------------------------------------- tables
 def write_table(name, header, rows):
     (ROOT / "tables").mkdir(exist_ok=True)
@@ -346,6 +389,22 @@ def main():
     write_table("tableS14", ["", "More than 9 of 18 configurations correct", "Exactly 9 correct", "Fewer than 9 correct"],
                 [[name, int((h & (k > 9)).sum()), int((h & (k == 9)).sum()), int((h & (k < 9)).sum())] for name, h in (("At least 50% of examinees correct", H), ("Fewer than 50% of examinees correct", ~H))])
     out["direction"] = dict(examinees_75_or_more_models_below_half=int(((s.h >= 75) & (k < 9)).sum()), examinees_below_half_models_75_or_more=int(((s.h < 50) & (k >= 0.75 * n)).sum()))
+
+    # Table S15
+    rows = []
+    for name, items, keep in (("All pairs (main)", s.items, None), ("Pairs of different origin", s.items, lambda a, b: origin(a) != origin(b)),
+                              ("Pairs of shared origin", s.items, lambda a, b: origin(a) == origin(b)),
+                              ("Single-choice questions only", [p for p in s.items if p not in s.multiple and p not in s.numeric], None),
+                              ("Linked questions excluded", unlinked, None), ("Image-referenced questions excluded", [p for p in s.items if p not in s.image], None)):
+        pairs, *counts = pair_counts(s, items)
+        if keep is None and items is s.items:
+            out["pairs"] = pair_intervals(s, pairs, counts)
+        i = [k for k, pair in enumerate(pairs) if keep is None or keep(*pair)]
+        counts = [c[i] for c in counts]
+        same, correct = (v[:, 0] for v in pair_percentages(*counts))
+        wrong, agreed = counts[0].sum(1), (counts[1] + counts[2]).sum(1)
+        rows.append([name, len(i), len(items), *[f"{rhu(v.mean(), 1)} ({rhu(v.min(), d)}–{rhu(v.max(), d)})" for v, d in ((wrong, 0), (same, 1), (agreed, 0), (correct, 1))]])
+    write_table("tableS15", ["Analysis", "Pairs", "Questions", "Both wrong, questions", "Same wrong answer, %", "Same answer, questions", "Same answer correct, %"], rows)
 
     (ROOT / "results" / "analysis.json").write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     print(json.dumps(out, ensure_ascii=False, indent=1))

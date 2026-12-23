@@ -1,0 +1,7 @@
+Analysis,Pairs,Questions,"Both wrong, questions","Same wrong answer, %","Same answer, questions","Same answer correct, %"
+All pairs (main),153,395,21.8 (10–40),55.9 (25.0–87.5),326.9 (290–373),96.2 (91.4–99.1)
+Pairs of different origin,84,395,22.2 (10–40),55.0 (30.8–76.9),324.3 (290–352),96.2 (91.4–98.8)
+Pairs of shared origin,69,395,21.3 (10–37),57.1 (25.0–87.5),330.2 (305–373),96.3 (92.9–99.1)
+Single-choice questions only,153,331,16.9 (6–30),56.1 (16.7–80.8),281.3 (255–315),96.6 (91.5–99.7)
+Linked questions excluded,153,366,20.5 (9–39),55.0 (27.3–85.7),302.2 (268–347),96.2 (91.1–99.0)
+Image-referenced questions excluded,153,293,11.3 (4–23),57.3 (20.0–100.0),249.5 (220–279),97.4 (93.8–99.6)

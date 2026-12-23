@@ -38,5 +38,29 @@
  "direction": {
   "examinees_75_or_more_models_below_half": 16,
   "examinees_below_half_models_75_or_more": 13
+ },
+ "pairs": {
+  "same_wrong_answer": {
+   "mean": 55.9253,
+   "jackknife_configurations": [
+    51.7905,
+    60.0601
+   ],
+   "bootstrap_questions": [
+    48.8567,
+    63.5224
+   ]
+  },
+  "agreed_answer_correct": {
+   "mean": 96.2486,
+   "jackknife_configurations": [
+    95.4369,
+    97.0603
+   ],
+   "bootstrap_questions": [
+    94.9697,
+    97.3518
+   ]
+  }
  }
 }
