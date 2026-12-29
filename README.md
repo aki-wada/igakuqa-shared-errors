@@ -6,7 +6,7 @@ Eighteen configurations of open-weight models answered all 400 questions of the 
 
 ## What is not here
 
-- **Examination text, answer key and examinee statistics.** They come from [IgakuQA](https://github.com/jungokasai/IgakuQA), which does not state a license, so they are not redistributed. The scripts read them from your own copy. The few values printed in the paper's tables (for example Table S13) also appear in `tables/`.
+- **Examination text, answer key and examinee statistics.** They come from [IgakuQA](https://github.com/jungokasai/IgakuQA), which does not state a license, so they are not redistributed. The scripts read them from your own copy. The exceptions are short phrases that the code needs: `data/input_corrections.json` contains two short phrases from the examination, which mark where a figure reference was restored, and `code/answer_parser.py` contains the wording of a rounding instruction. The few values printed in the paper's tables (for example Table S13) also appear in `tables/`.
 - **Images.** No image was given to the models.
 - **Complete model responses.** Some of them repeat the examination text. They are available from the corresponding author on reasonable request.
 
@@ -68,6 +68,8 @@ python code/score_responses.py my-model
 ### Questions scored differently in the official examination
 
 Four questions were excluded from official scoring (116A34, 116B43, 116C36 and 116D64), and four combinations of answers were accepted for 116A71. Here all 400 questions are scored with the IgakuQA key. IgakuQA has no examinee statistics for these five questions, so the 395-question analyses leave them out.
+
+IgakuQA words 116A71 differently from the examination booklet, and the last option of 116D39 is 1 instead of 100%. The models received the IgakuQA text (Supplementary S1.1 of the paper).
 
 ### Notes on the original screen
 
