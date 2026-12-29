@@ -3,10 +3,27 @@ message: "If you use this code or data, please cite the preprint."
 title: "Code and data for: Open-weight large language models in medical question answering: an item-level audit of shared failures"
 type: dataset
 version: 1.0.0
+date-released: "2026-12-29"
+abstract: >-
+  Extracted answers of 18 configurations of open-weight language models on the 116th Japanese Medical
+  Licensing Examination, and the code that produces the tables and figures of the preprint. The code is
+  released under the MIT License. The files in data/, results/, tables/ and figures/ are released under
+  CC BY 4.0. The examination text is not included, except for a few short phrases that the code needs.
 authors:
-  - {family-names: Wada, given-names: Akihiko}
-  - {family-names: Akashi, given-names: Toshiaki}
-  - {family-names: Irie, given-names: Ryusuke}
-  - {family-names: Amano, given-names: Maki}
-  - {family-names: Kamagata, given-names: Koji}
+  - family-names: Wada
+    given-names: Akihiko
+    affiliation: "Department of Radiology, Juntendo University School of Medicine, Tokyo, Japan"
+    orcid: "https://orcid.org/0000-0003-3432-0267"
+  - family-names: Akashi
+    given-names: Toshiaki
+    affiliation: "Department of Radiology, Juntendo University School of Medicine, Tokyo, Japan"
+  - family-names: Irie
+    given-names: Ryusuke
+    affiliation: "Department of Radiology, Juntendo University School of Medicine, Tokyo, Japan"
+  - family-names: Amano
+    given-names: Maki
+    affiliation: "Department of Radiology, Juntendo University School of Medicine, Tokyo, Japan"
+  - family-names: Kamagata
+    given-names: Koji
+    affiliation: "Department of Radiology, Juntendo University School of Medicine, Tokyo, Japan"
 repository-code: "https://github.com/aki-wada/igakuqa-shared-errors"
