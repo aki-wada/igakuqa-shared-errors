@@ -1,9 +1,9 @@
 cff-version: 1.2.0
 message: "If you use this code or data, please cite the preprint."
-title: "Code and data for: Open-weight large language models in medical question answering: an item-level audit of shared failures"
+title: "Code and data for: How informative is a second language model’s answer? Agreement and shared errors among open-weight models on a medical licensing examination"
 type: dataset
-version: 1.0.0
-date-released: "2026-12-29"
+version: 1.1.0
+date-released: "2026-12-30"
 abstract: >-
   Extracted answers of 18 configurations of open-weight language models on the 116th Japanese Medical
   Licensing Examination, and the code that produces the tables and figures of the preprint. The code is

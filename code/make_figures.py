@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Draw Figures 1 to 3 of the paper into figures/ (PDF and PNG)."""
+"""Draw Figures 1, 2, S1 and S2 of the paper into figures/ (PDF and PNG)."""
 from collections import Counter
 
 import matplotlib
@@ -74,7 +74,7 @@ def figure_difficulty(s):
     ax.tick_params(length=0)
     handles = [Patch(fc=to_rgba(c, 0.25), ec=c) for c in (ORANGE, BLUE)] + [plt.Line2D([], [], ls="", marker="D", ms=5, mfc="white", mec=MUTED)]
     ax.legend(handles, ["Examinees", "Language models (18 configurations)", "Mean"], loc="lower center", bbox_to_anchor=(0.5, 1.0), ncol=3, frameon=False, fontsize=8.5)
-    save(fig, "figure3_difficulty")
+    save(fig, "figureS1_difficulty")
 
 
 def figure_shared_errors(s):
@@ -108,9 +108,38 @@ def figure_shared_errors(s):
     save(fig, "figure2_shared_errors")
 
 
+def figure_examinee_model(s):
+    """One point per question: examinee accuracy and the number of configurations that answered correctly."""
+    shared, right = set(s.shared_errors()[1]), dict(zip(s.items, s.correct.sum(0)))
+    r = np.random.default_rng(1)
+    jitter = {p: r.uniform(-0.3, 0.3) for p in s.items}                          # moves points slightly up or down so that they overlap less
+    fig, ax = plt.subplots(figsize=(7, 5))
+    handles = []
+    for is_shared in (True, False):
+        for has_image, c, marker in ((False, BLUE, "o"), (True, ORANGE, "^")):
+            ps = [p for p in s.items if (p in shared) == is_shared and (p in s.image) == has_image]
+            face = c if is_shared else to_rgba(c, 0.22)
+            ax.scatter([s.examinee[p] for p in ps], [right[p] + jitter[p] for p in ps], s=46 if is_shared else 20, marker=marker, facecolor=face,
+                       edgecolor="white" if is_shared else to_rgba(c, 0.75), lw=0.8 if is_shared else 0.6, zorder=4 if is_shared else 3, clip_on=False)
+            handles.append(plt.Line2D([], [], ls="", marker=marker, ms=7 if is_shared else 5, mfc=face, mec=c, mew=0.7,
+                                      label=f"{'Shared error' if is_shared else 'Other question'}, {'refers to an image' if has_image else 'no image'} (n = {len(ps)})"))
+    for line, at in ((ax.axvline, 90), (ax.axhline, 9.5)):
+        line(at, color="#8c8c8c", lw=0.9, ls=(0, (4, 3)), zorder=1)
+    ax.set(xlim=(10, 101), ylim=(-0.6, 18.6), xlabel="Examinees who answered correctly (%)", ylabel="Configurations that answered correctly (of 18)")
+    ax.set_xticks(range(10, 101, 10))
+    ax.set_yticks(range(0, 19, 3))
+    ax.grid(True, color=GRID, lw=0.7)
+    ax.set_axisbelow(True)
+    ax.spines[["top", "right"]].set_visible(False)
+    ax.tick_params(length=0)
+    ax.legend(handles=handles, loc="lower center", bbox_to_anchor=(0.5, 1.01), ncol=2, frameon=False, fontsize=8.5)
+    save(fig, "figureS2_examinee_model")
+
+
 if __name__ == "__main__":
     study = Study()
     figure1()
     figure_shared_errors(study)
     figure_difficulty(study)
+    figure_examinee_model(study)
     print("figures/ written")

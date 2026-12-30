@@ -19,6 +19,7 @@ from common import ROOT, item_key, kappa, load_igakuqa, r4, read_csv, read_json,
 
 B = 10000                                           # bootstrap resamples
 SEED_CONFIGURATIONS, SEED_QUESTIONS, SEED_CHANCE = 20260904, 42, 42
+OFFICIALLY_EXCLUDED = ("116A34", "116B43", "116C36", "116D64")     # not scored in the official examination (see README)
 LEVELS = (("Very easy (90–100%)", 90, 100.1), ("Easy (80 to <90%)", 80, 90), ("Moderate (60 to <80%)", 60, 80),
           ("Hard (40 to <60%)", 40, 60), ("Very hard (<40%)", 0, 40))
 
@@ -217,6 +218,90 @@ def pair_intervals(s, pairs, counts):
     return out
 
 
+def different_answers(s, items):
+    """Pairs whose two answers were identifiable but different: how often neither was correct, with its 95% interval (bootstrap over questions)."""
+    correct = np.array([[s.is_correct(c, p) for p in items] for c in s.cohort])
+    answer = np.array([[s.answers[c][p]["answer"] for p in items] for c in s.cohort])
+    a, b = np.triu_indices(len(s.cohort), 1)
+    same = (correct[a] & correct[b]) | (answer[a] == answer[b])         # two correct numbers count as the same answer, whatever their rounding
+    differ = (answer[a] != "") & (answer[b] != "") & ~same
+    neither = differ & ~correct[a] & ~correct[b]
+    n, value = differ.sum(1), 100 * neither.sum(1) / differ.sum(1)
+    r = np.random.default_rng(SEED_QUESTIONS)
+    weights = np.array([np.bincount(r.integers(0, len(items), len(items)), minlength=len(items)) for _ in range(B)], float).T
+    with np.errstate(invalid="ignore", divide="ignore"):                # a resample can leave a pair without a question on which the answers differ
+        draws = np.nanmean(100 * (neither.astype(float) @ weights) / (differ.astype(float) @ weights), 0)
+    return dict(questions=len(items), questions_with_different_answers=dict(mean=r4(n.mean()), range=[int(n.min()), int(n.max())]),
+                one_correct=r4(100 - value.mean()), neither_correct=dict(mean=r4(value.mean()), range=[r4(value.min()), r4(value.max())],
+                                                                         bootstrap_questions=[r4(x) for x in interval(draws)]))
+
+
+# ---------------------------------------------------------------- ordered pairs: first and second configuration
+def ordered_pairs(s, items):
+    """For each ordered pair and question, the outcomes of Tables 2 and S16 as (counted, out of), both pairs x questions."""
+    correct = np.array([[s.is_correct(c, p) for p in items] for c in s.cohort])
+    answer = np.array([[s.answers[c][p]["answer"] for p in items] for c in s.cohort])
+    wrong = ~correct & (answer != "")                                    # identifiable wrong answer
+    a, b = np.where(~np.eye(len(s.cohort), dtype=bool))
+    same_wrong = wrong[a] & wrong[b] & (answer[a] == answer[b])
+    both_correct = correct[a] & correct[b]
+    return [(s.cohort[i], s.cohort[j]) for i, j in zip(a, b)], dict(
+        same_answer_correct=(both_correct, both_correct | same_wrong),
+        second_same_wrong=(same_wrong, wrong[a]),
+        second_correct=(wrong[a] & correct[b], wrong[a]),
+        both_wrong_same=(same_wrong, wrong[a] & wrong[b]),
+        second_different_wrong=(wrong[a] & wrong[b] & ~same_wrong, wrong[a]),
+        second_not_identifiable=(wrong[a] & ~correct[b] & ~wrong[b], wrong[a]))
+
+
+def ordered_pair_means(outcomes, keep):
+    """Mean percentage over the pairs, its 95% interval (bootstrap over questions) and the mean number of questions used."""
+    n = next(iter(outcomes.values()))[0].shape[1]
+    r = np.random.default_rng(SEED_QUESTIONS)
+    weights = np.array([np.bincount(r.integers(0, n, n), minlength=n) for _ in range(B)], float).T
+    out = {}
+    for name, (counted, out_of) in outcomes.items():
+        x, y = counted[keep].astype(float), out_of[keep].astype(float)
+        with np.errstate(invalid="ignore", divide="ignore"):            # a resample can leave a pair without a question both got wrong
+            draws = np.nanmean((x @ weights) / (y @ weights), 0)
+        out[name] = dict(mean=100 * (x.sum(1) / y.sum(1)).mean(), ci=[100 * v for v in interval(draws)], questions=y.sum(1).mean())
+    return out
+
+
+def same_model(s, a, b):
+    """The same model in two file formats, for example Qwen3-32B in 4-bit and 8-bit MLX."""
+    return a != b and s.config[a]["configuration"].lower() == s.config[b]["configuration"].lower()
+
+
+# ---------------------------------------------------------------- questions by the number of configurations that agree
+def most_common_answer(s, p):
+    """Number of configurations that gave the most common answer, and whether it was correct. Correct answers count as one answer."""
+    answers = Counter("correct" if s.is_correct(c, p) else s.answers[c][p]["answer"] for c in s.cohort if s.is_correct(c, p) or s.answers[c][p]["answer"])
+    answer, k = answers.most_common(1)[0]
+    return k, answer == "correct"
+
+
+def missing_image_statements(s, eligible):
+    """Counts of Supplementary S6.9 from the recorded results of find_missing_image_statements.py."""
+    rows = [r for r in read_csv("results/reevaluation/missing_image_statements.csv") if r["problem_id"] in s.examinee]
+    final = [r for r in rows if int(r["final_answer_characters"])]
+    returned = Counter(r["config_id"] for r in rows if r["reasoning_returned"] == "1")
+    reasoning = [r for r in rows if returned[r["config_id"]] > len(s.image & set(s.items)) / 2]
+    stated = [r for r in reasoning if r["reasoning_statement"] == "1"]
+    nine = {}                                                            # questions with the same wrong answer from nine or more configurations
+    for p in eligible:
+        top, k = Counter(s.wrong_answers(p)).most_common(1)[0]
+        if k >= 9 and p in s.image:
+            nine[p] = top
+    same = [r for r in rows if r["problem_id"] in nine and s.answers[r["config_id"]][r["problem_id"]]["answer"] == nine[r["problem_id"]]]
+    return dict(responses=len(rows), with_final_answer=len(final), final_answer_statement=sum(r["final_answer_statement"] == "1" for r in final),
+                final_answer_20_characters_or_fewer=sum(int(r["final_answer_characters"]) <= 20 for r in final),
+                configurations_with_reasoning=len({r["config_id"] for r in reasoning}), reasoning_responses=len(reasoning), reasoning_statement=len(stated),
+                also_in_final_answer=sum(r["final_answer_statement"] == "1" for r in stated), correct_after_statement=sum(s.is_correct(r["config_id"], r["problem_id"]) for r in stated),
+                same_wrong_answer_from_nine_or_more=dict(questions=sorted(nine, key=item_key), responses=len(same), answer_line_only=sum(int(r["final_answer_characters"]) <= 20 for r in same),
+                                                         final_answer_statement_found_by_search=sum(r["final_answer_statement"] == "1" for r in same)))
+
+
 # ---------------------------------------------------------------- tables
 def write_table(name, header, rows):
     (ROOT / "tables").mkdir(exist_ok=True)
@@ -259,18 +344,18 @@ def main():
         rows.append([r["configuration"], r["architecture"], r["format_as_recorded"], k, f"{k / 4:.2f} ({exact_interval(k)})", r["prompt"].replace("_", "-").replace("japanese", "Japanese")])
     write_table("table1_panel_b", ["Configuration", "Architecture", "Format as recorded", "Correct, n/400", "Accuracy, % (95% CI)", "Prompt"], rows)
     totals = [s.total(c) / 4 for c in s.cohort]
-    out["accuracy"] = dict(mean_400=r4(np.mean(totals)), min_400=min(totals), max_400=max(totals), mean_395=r4(100 * M.mean()), examinees_395=r4(s.h.mean()))
+    out["accuracy"] = dict(mean_400=r4(np.mean(totals)), min_400=min(totals), max_400=max(totals), mean_395=r4(100 * M.mean()), examinees_395=r4(s.h.mean()),
+                           mean_without_officially_excluded=r4(100 * np.mean([s.is_correct(c, p) for c in s.cohort for p in s.all_items if p not in OFFICIALLY_EXCLUDED])))
 
-    # Table 2 and Table S12
+    # Table 3 and Table S12
     eligible, shared = s.shared_errors()
     groups = [("Overall", lambda p: True), ("Single choice", lambda p: p not in s.multiple and p not in s.numeric), ("More than one answer", lambda p: p in s.multiple),
-              ("Numeric", lambda p: p in s.numeric), ("Image referenced", lambda p: p in s.image), ("No image referenced", lambda p: p not in s.image),
-              ("Flagged option present", lambda p: p in s.flags), ("No flagged option", lambda p: p not in s.flags)]
+              ("Numeric", lambda p: p in s.numeric), ("Image referenced", lambda p: p in s.image), ("No image referenced", lambda p: p not in s.image)]
     rows = []
     for name, f in groups:
         a, b = sum(map(f, eligible)), sum(map(f, shared))
         rows.append([name, sum(map(f, s.items)), a, b, percent(b, a)])
-    write_table("table2", ["Question type", "Questions", "Questions with ≥9 identifiable wrong answers", "Shared errors", "Share of eligible questions"], rows)
+    write_table("table3", ["Question type", "Questions", "Questions with ≥9 identifiable wrong answers", "Shared errors", "Share of eligible questions"], rows)
     unlinked = [p for p in s.items if p not in s.linked]
     single = single_choice_analysis(s)
     rows = []
@@ -335,6 +420,7 @@ def main():
         k = [sum(map(len, flagged(a, flags).values())) for a in (old, new)]
         rows.append([name, *[f"{x}/{n * len(flags)} ({percent(x, n * len(flags))})" for x in k]])
     write_table("tableS7", ["Counting rule", "Original screen", "Re-evaluation"], rows)
+    out["questions_with_flagged_option"] = dict(questions=len(s.flags), eligible=len(set(s.flags) & set(eligible)), shared=len(set(s.flags) & set(shared)))
     out["pneumothorax_and_116C67"] = {p: dict(original_selected_flagged=sum(p in x for x in flagged(old, s.flags).values()), reevaluation_correct=sum(s.is_correct(c, p) for c in s.cohort),
                                               reevaluation_selected_flagged=sum(p in x for x in hits.values())) for p in ("116E44", "116C67")}
 
@@ -405,6 +491,54 @@ def main():
         wrong, agreed = counts[0].sum(1), (counts[1] + counts[2]).sum(1)
         rows.append([name, len(i), len(items), *[f"{rhu(v.mean(), 1)} ({rhu(v.min(), d)}–{rhu(v.max(), d)})" for v, d in ((wrong, 0), (same, 1), (agreed, 0), (correct, 1))]])
     write_table("tableS15", ["Analysis", "Pairs", "Questions", "Both wrong, questions", "Same wrong answer, %", "Same answer, questions", "Same answer correct, %"], rows)
+
+    # Tables 2 and S16
+    no_image = [p for p in s.items if p not in s.image]
+    ordered, outcomes = ordered_pairs(s, s.items)
+    outcomes_without_image = ordered_pairs(s, no_image)[1]
+    out["pairs_with_different_answers"] = dict(all_questions=different_answers(s, s.items), no_image_referenced=different_answers(s, no_image))
+    outcomes_with_image = ordered_pairs(s, [p for p in s.items if p in s.image])[1]
+    every = np.ones(len(ordered), bool)
+    shared_origin = np.array([origin(a) == origin(b) for a, b in ordered])
+    two_formats = np.array([same_model(s, a, b) for a, b in ordered])
+    means = {name: (int(keep.sum()), ordered_pair_means(o, keep)) for name, o, keep in (
+        ("all", outcomes, every), ("different", outcomes, ~shared_origin), ("shared", outcomes, shared_origin), ("without_two_formats", outcomes, ~two_formats),
+        ("no_image", outcomes_without_image, every), ("image", outcomes_with_image, every))}
+
+    def with_interval(v):
+        return f"{rhu(v['mean'], 1)} ({rhu(v['ci'][0], 1)}–{rhu(v['ci'][1], 1)})"
+    columns = ("same_answer_correct", "second_same_wrong", "second_correct", "both_wrong_same")
+    rows = [[f"{name} (n = {means[m][0] // 2})" if m != "no_image" else name, *[with_interval(means[m][1][c]) for c in columns]] for name, m in (
+        ("All pairs", "all"), ("Pairs of different origin", "different"), ("Pairs of shared origin", "shared"),
+        ("Without pairs of the same model in two formats", "without_two_formats"), (f"All pairs, only the {len(no_image)} questions without an image reference", "no_image"))]
+    rows.append(["Questions used per pair, mean (all pairs)", *[rhu(means["all"][1][c]["questions"], 1) for c in columns]])
+    write_table("table2", ["Pairs and questions", "Both gave the same answer: correct, %", "First was wrong: second gave the same wrong answer, %",
+                           "First was wrong: second was correct, %", "Both were wrong: same wrong answer, %"], rows)
+    write_table("tableS16", ["Analysis", "Ordered pairs", "Questions", "Correct, %", "Same wrong answer, % (95% CI)", "Different wrong answer, %", "No identifiable answer, %"],
+                [[name, means[m][0], q, rhu(means[m][1]["second_correct"]["mean"], 1), (with_interval(means[m][1]["second_same_wrong"]) if q == len(s.items) else rhu(means[m][1]["second_same_wrong"]["mean"], 1)),
+                  rhu(means[m][1]["second_different_wrong"]["mean"], 1), rhu(means[m][1]["second_not_identifiable"]["mean"], 1)] for name, m, q in (
+                    ("All pairs", "all", len(s.items)), ("Pairs of shared origin", "shared", len(s.items)), ("Pairs of different origin", "different", len(s.items)),
+                    ("Questions without image reference", "no_image", len(no_image)), ("Questions with image reference", "image", len(s.items) - len(no_image)))])
+
+    # Table S17
+    common = {p: most_common_answer(s, p) for p in s.items}
+    subsets = (s.items, [p for p in s.items if p in s.image], no_image)
+    rows = []
+    for lo, hi in ((16, 18), (13, 15), (9, 12)):
+        inside = [[common[p][1] for p in ps if lo <= common[p][0] <= hi] for ps in subsets]
+        rows.append([f"{lo} to {hi}", *[f"{sum(v)}/{len(v)}" for v in inside]])
+    rows.append(["Fewer than 9 (number of questions)", *[sum(common[p][0] < 9 for p in ps) for ps in subsets]])
+    write_table("tableS17", ["Configurations giving the most common answer", "All questions, correct/total", "With image reference, correct/total", "Without image reference, correct/total"], rows)
+    nine = [p for p in s.items if common[p][0] >= 9]
+    out["most_common_answer"] = dict(from_nine_or_more=len(nine), of_these_correct=sum(common[p][1] for p in nine),
+                                     mean_examinee_accuracy_sixteen_or_more=r4(np.mean([s.examinee[p] for p in s.items if common[p][0] >= 16])),
+                                     mean_examinee_accuracy_other_questions=r4(np.mean([s.examinee[p] for p in s.items if common[p][0] < 16])),
+                                     same_wrong_answer_from_fifteen_or_more={p: common[p][0] for p in sorted(nine, key=item_key) if common[p][0] >= 15 and not common[p][1]})
+
+    # Supplementary S6.5 and S6.9
+    out["examinees_90_or_more"] = {name: dict(questions=len(ps), nine_or_more_wrong=len(ps & set(eligible)), shared=len(ps & set(shared))) for name, ps in (
+        (name, {p for p in s.items if s.examinee[p] >= 90 and (p in s.image) == flag}) for name, flag in (("image_referenced", True), ("no_image_referenced", False)))}
+    out["missing_image_statements"] = missing_image_statements(s, eligible)
 
     (ROOT / "results" / "analysis.json").write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     print(json.dumps(out, ensure_ascii=False, indent=1))

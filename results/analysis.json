@@ -4,7 +4,8 @@
   "min_400": 78.0,
   "max_400": 93.5,
   "mean_395": 86.7089,
-  "examinees_395": 84.3165
+  "examinees_395": 84.3165,
+  "mean_without_officially_excluded": 86.6442
  },
  "same_wrong_answer_from_nine_or_more": 15,
  "single_choice": {
@@ -21,6 +22,11 @@
    "shared": 19,
    "expected_by_chance": 4.0281
   }
+ },
+ "questions_with_flagged_option": {
+  "questions": 25,
+  "eligible": 0,
+  "shared": 0
  },
  "pneumothorax_and_116C67": {
   "116E44": {
@@ -61,6 +67,101 @@
     94.9697,
     97.3518
    ]
+  }
+ },
+ "pairs_with_different_answers": {
+  "all_questions": {
+   "questions": 395,
+   "questions_with_different_answers": {
+    "mean": 59.3333,
+    "range": [
+     10,
+     103
+    ]
+   },
+   "one_correct": 83.5664,
+   "neither_correct": {
+    "mean": 16.4336,
+    "range": [
+     7.1429,
+     40.0
+    ],
+    "bootstrap_questions": [
+     12.3175,
+     20.7449
+    ]
+   }
+  },
+  "no_image_referenced": {
+   "questions": 293,
+   "questions_with_different_answers": {
+    "mean": 37.5033,
+    "range": [
+     4,
+     68
+    ]
+   },
+   "one_correct": 87.0,
+   "neither_correct": {
+    "mean": 13.0,
+    "range": [
+     0.0,
+     30.5556
+    ],
+    "bootstrap_questions": [
+     8.5346,
+     17.6774
+    ]
+   }
+  }
+ },
+ "most_common_answer": {
+  "from_nine_or_more": 376,
+  "of_these_correct": 361,
+  "mean_examinee_accuracy_sixteen_or_more": 88.8014,
+  "mean_examinee_accuracy_other_questions": 71.9295,
+  "same_wrong_answer_from_fifteen_or_more": {
+   "116B33": 15,
+   "116E16": 15,
+   "116F37": 15
+  }
+ },
+ "examinees_90_or_more": {
+  "image_referenced": {
+   "questions": 47,
+   "nine_or_more_wrong": 8,
+   "shared": 7
+  },
+  "no_image_referenced": {
+   "questions": 155,
+   "nine_or_more_wrong": 3,
+   "shared": 2
+  }
+ },
+ "missing_image_statements": {
+  "responses": 1836,
+  "with_final_answer": 1819,
+  "final_answer_statement": 44,
+  "final_answer_20_characters_or_fewer": 1527,
+  "configurations_with_reasoning": 13,
+  "reasoning_responses": 1326,
+  "reasoning_statement": 650,
+  "also_in_final_answer": 22,
+  "correct_after_statement": 491,
+  "same_wrong_answer_from_nine_or_more": {
+   "questions": [
+    "116A45",
+    "116A59",
+    "116C17",
+    "116C50",
+    "116D72",
+    "116F37",
+    "116F66",
+    "116F73"
+   ],
+   "responses": 91,
+   "answer_line_only": 80,
+   "final_answer_statement_found_by_search": 2
   }
  }
 }

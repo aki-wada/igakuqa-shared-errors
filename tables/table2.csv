@@ -1,9 +1,7 @@
-Question type,Questions,Questions with ≥9 identifiable wrong answers,Shared errors,Share of eligible questions
-Overall,395,36,29,80.6%
-Single choice,331,25,20,80.0%
-More than one answer,61,10,9,90.0%
-Numeric,3,1,0,0.0%
-Image referenced,102,17,14,82.4%
-No image referenced,293,19,15,78.9%
-Flagged option present,25,0,0,—
-No flagged option,370,36,29,80.6%
+Pairs and questions,"Both gave the same answer: correct, %","First was wrong: second gave the same wrong answer, %","First was wrong: second was correct, %","Both were wrong: same wrong answer, %"
+All pairs (n = 153),96.2 (95.0–97.4),27.7 (23.1–32.5),47.9 (42.4–53.8),55.9 (48.9–63.5)
+Pairs of different origin (n = 84),96.2 (94.9–97.3),25.8 (21.2–30.7),50.7 (44.8–56.9),55.0 (47.8–62.7)
+Pairs of shared origin (n = 69),96.3 (95.0–97.5),29.9 (24.6–35.5),44.5 (38.8–50.6),57.1 (49.2–65.7)
+Without pairs of the same model in two formats (n = 150),96.3 (95.0–97.4),27.3 (22.7–32.2),48.2 (42.7–54.2),55.7 (48.5–63.4)
+"All pairs, only the 293 questions without an image reference",97.4 (96.2–98.4),25.9 (19.6–32.0),52.2 (45.3–60.2),57.3 (47.5–67.1)
+"Questions used per pair, mean (all pairs)",326.9,48.1,48.1,21.8
